@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1116">
+<link rel="icon" href="data:,">
+<title>SMBS 2027 · Attendee Web App</title>
+<style>
+html,body{height:100%}
+
+@font-face{font-family:"Samsung SS Head";src:url("assets/837d3105bcc76323703ce8e1ac58bf41.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Samsung SS Head";src:url("assets/2cf6a6933fe8d0c72b0b6f3ea1c439d6.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Samsung SS Head";src:url("assets/0e964f59e09b61dd125d6f0ddaa1a215.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Samsung SS Head";src:url("assets/0dd981fd726111517992dddcddd43f82.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Samsung SS Body";src:url("assets/f0e420958a21433009a6c88522622cdc.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Samsung SS Body";src:url("assets/29fdc384330f53a2cee40d27ed93f8ba.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Samsung SS Body";src:url("assets/973570ad37adcb4a72a0cbd570fa97c1.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+body{margin:0;background:#0E1116}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+button{font-family:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
+.scroll{scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+@keyframes pulse{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}
+@keyframes scanline{0%{top:8%}50%{top:88%}100%{top:8%}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+body{margin:0;background:#0E1116;overflow:hidden}
+#app{height:100vh;height:100dvh}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="text/plain" id="tpl">
+<div style="width: 100%; max-width: 430px; height: 100%; margin: 0 auto; position: relative; overflow: hidden; background: #0E1116; color: #F2F4F7; font-family: 'Samsung SS Body', system-ui, sans-serif; font-size: 15px; line-height: 1.4">
+
+<!-- ============ LOGIN ============ -->
+<sc-if value="{{isLogin}}" hint-placeholder-val="{{ true }}">
+<div style="height: 100%; display: flex; flex-direction: column; padding: 32px 24px 28px; box-sizing: border-box">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <div aria-hidden="true" style="width: 28px; height: 28px; border-radius: 8px; background: #2563EB; display: grid; place-items: center">
+      <div style="width: 10px; height: 10px; border: 2px solid #FFFFFF; border-radius: 3px"></div>
+    </div>
+    <div style="font-family: 'Samsung SS Head', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.02em">SMBS 2027</div>
+  </div>
+  <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 28px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 13px; color: #A3ACB9; letter-spacing: 0.08em; text-transform: uppercase">Barcelona · During MWC 2027</div>
+      <h1 style="margin: 0; font-family: 'Samsung SS Head', sans-serif; font-size: 27px; line-height: 1.15; font-weight: 600; white-space: nowrap">Welcome to Samsung<br>Mobile Business Summit</h1>
+      <p style="margin: 0; color: #A3ACB9; font-size: 15px">Your guide for today: live agenda, demos, captions and more. No app needed.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <label for="email" style="font-size: 13px; font-weight: 600; color: #D5DAE1">Email</label>
+      <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="name@company.com" value="{{email}}" onChange="{{onEmail}}" onKeyDown="{{onEmailKey}}" style="{{emailStyle}}">
+      <p style="margin: 0; font-size: 13px; color: #A3ACB9">Please enter the same email you used on the MWC portal.</p>
+      <sc-if value="{{emailError}}" hint-placeholder-val="{{ false }}">
+        <p role="alert" style="margin: 0; font-size: 13px; color: #FF9B8F">Enter a valid email address.</p>
+      </sc-if>
+      <button type="button" onClick="{{enter}}" style="margin-top: 14px; height: 54px; border: 0; border-radius: 14px; background: #2563EB; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer">Enter</button>
+    </div>
+  </div>
+  <p style="margin: 0; font-size: 12px; color: #A3ACB9; text-align: center">Trouble getting in? Ask any staff member at the registration desk.</p>
+</div>
+</sc-if>
+
+<!-- ============ HOME ============ -->
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column">
+  <div style="height: 64px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 16px 0 20px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div aria-hidden="true" style="width: 26px; height: 26px; border-radius: 7px; background: #2563EB; display: grid; place-items: center">
+        <div style="width: 9px; height: 9px; border: 2px solid #FFFFFF; border-radius: 3px"></div>
+      </div>
+      <div style="font-family: 'Samsung SS Head', sans-serif; font-weight: 600; font-size: 15px">SMBS 2027</div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px">
+      <div aria-label="{{userName}}" role="img" style="width: 36px; height: 36px; border-radius: 50%; background: #1D222B; border: 1px solid #2A303B; display: grid; place-items: center; font-size: 13px; font-weight: 600">{{initials}}</div>
+    </div>
+  </div>
+
+  <div class="scroll" style="flex: 1; overflow-y: auto; padding: 4px 20px 20px; display: flex; flex-direction: column; gap: 16px">
+    <div style="font-size: 15px; color: #A3ACB9">Hi James, here's what's on.</div>
+
+    <div style="background: #161A21; border: 1px solid #2A303B; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px; animation: rise .35s ease">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #8AB4FF">
+          <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #3CCB8F; animation: pulse 1.6s infinite"></span>NOW
+        </div>
+        <button onClick="{{cycleTime}}" aria-label="Current time {{T.clock}}" style="border: 0; background: transparent; padding: 0; color: #F2F4F7; font-family: 'Samsung SS Head', sans-serif; font-size: 22px; font-weight: 600; cursor: default">{{T.clock}}</button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <div style="font-family: 'Samsung SS Head', sans-serif; font-size: 28px; font-weight: 600; line-height: 1.1"><span style="background: linear-gradient(90deg, #7FD4C8 0%, #4F86F7 100%); -webkit-background-clip: text; background-clip: text; color: transparent">{{cur.title}}</span> <span style="font-size: 15px; font-weight: 500; color: #3CCB8F; font-family: 'Samsung SS Body', sans-serif">in progress</span></div>
+        <div style="font-size: 14px; color: #A3ACB9">{{cur.sub}} · {{cur.place}}</div>
+      </div>
+      <div style="height: 6px; border-radius: 3px; background: #2A303B; overflow: hidden">
+        <div style="{{progressStyle}}"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 13px; color: #A3ACB9">
+        <span>{{nextLabel}}</span><span style="color: #F2F4F7; font-weight: 600">{{leftLabel}}</span>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <button onClick="{{goNow}}" style="{{tile.now}}">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; color: #8AB4FF">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+          <sc-if value="{{sug.now}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; color: #FFFFFF; background: #2563EB; border-radius: 999px; padding: 2px 8px">Suggested</span></sc-if>
+        </div>
+        <div><div style="font-size: 16px; font-weight: 600">Now</div><div style="font-size: 12px; color: #A3ACB9; margin-top: 2px">What's happening</div></div>
+      </button>
+      <button onClick="{{goAgenda}}" style="{{tile.agenda}}">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; color: #8AB4FF">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>
+          <sc-if value="{{sug.agenda}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; color: #FFFFFF; background: #2563EB; border-radius: 999px; padding: 2px 8px">Suggested</span></sc-if>
+        </div>
+        <div><div style="font-size: 16px; font-weight: 600">Session Info</div><div style="font-size: 12px; color: #A3ACB9; margin-top: 2px">Agenda &amp; speakers</div></div>
+      </button>
+      <button onClick="{{goDemo}}" style="{{tile.demo}}">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; color: #8AB4FF">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"></rect><path d="M11 18.5h2"></path></svg>
+          <sc-if value="{{sug.demo}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; color: #FFFFFF; background: #2563EB; border-radius: 999px; padding: 2px 8px">Suggested</span></sc-if>
+        </div>
+        <div><div style="font-size: 16px; font-weight: 600">Experience Zone</div><div style="font-size: 12px; color: #A3ACB9; margin-top: 2px">Galaxy products</div></div>
+      </button>
+      <button onClick="{{goRally}}" style="{{tile.rally}}">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; color: #8AB4FF">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M9 14.5 8 21l4-2 4 2-1-6.5"></path></svg>
+          <sc-if value="{{sug.rally}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; color: #FFFFFF; background: #2563EB; border-radius: 999px; padding: 2px 8px">Suggested</span></sc-if>
+        </div>
+        <div><div style="font-size: 16px; font-weight: 600">Stamp Rally</div><div style="font-size: 12px; color: #A3ACB9; margin-top: 2px">{{stampCount}} of 3 stickers</div></div>
+      </button>
+      <button onClick="{{goQa}}" style="{{tile.qa}}">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; color: #8AB4FF">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4.5 3.5V16.5H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"></path><path d="M10 9.2a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.5M12 14.2v.1"></path></svg>
+          <sc-if value="{{sug.qa}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; color: #FFFFFF; background: #2563EB; border-radius: 999px; padding: 2px 8px">Suggested</span></sc-if>
+        </div>
+        <div><div style="font-size: 16px; font-weight: 600">Live Q&amp;A</div><div style="font-size: 12px; color: #A3ACB9; margin-top: 2px">Ask the speakers</div></div>
+      </button>
+      <button onClick="{{goPoll}}" style="{{tile.poll}}">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; color: #8AB4FF">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-5"></path></svg>
+          <sc-if value="{{sug.poll}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; color: #FFFFFF; background: #2563EB; border-radius: 999px; padding: 2px 8px">Suggested</span></sc-if>
+        </div>
+        <div><div style="font-size: 16px; font-weight: 600">Live Poll</div><div style="font-size: 12px; color: #A3ACB9; margin-top: 2px">Vote during sessions</div></div>
+      </button>
+      <button onClick="{{goLive}}" style="{{tile.live}}">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; color: #8AB4FF">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5 7M11 5c-.8 3.5-3.3 6.5-7 8"></path><path d="M13 20l4-9 4 9M14.5 17h5"></path></svg>
+          <sc-if value="{{sug.live}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; color: #FFFFFF; background: #2563EB; border-radius: 999px; padding: 2px 8px">Suggested</span></sc-if>
+        </div>
+        <div><div style="font-size: 16px; font-weight: 600">AI Translation</div><div style="font-size: 12px; color: #A3ACB9; margin-top: 2px">Live translation</div></div>
+      </button>
+      <sc-if value="{{hasSurveyUrl}}" hint-placeholder-val="{{ false }}"><a href="{{surveyUrl}}" target="_blank" rel="noopener" onClick="{{markSurvey}}" style="{{tile.survey}}">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; color: #8AB4FF">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="18" rx="2"></rect><path d="M9 3.5h6v3H9zM8.5 11l1.5 1.5 3-3M8.5 16.5h7"></path></svg>
+          <sc-if value="{{sug.survey}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; color: #FFFFFF; background: #2563EB; border-radius: 999px; padding: 2px 8px">Suggested</span></sc-if>
+        </div>
+        <div><div style="font-size: 16px; font-weight: 600">Survey</div><div style="font-size: 12px; color: #A3ACB9; margin-top: 2px">{{surveySub}}</div></div>
+      </a></sc-if>
+      <sc-if value="{{noSurveyUrl}}" hint-placeholder-val="{{ true }}"><button onClick="{{goSurvey}}" style="{{tile.survey}}">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; color: #8AB4FF">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="18" rx="2"></rect><path d="M9 3.5h6v3H9zM8.5 11l1.5 1.5 3-3M8.5 16.5h7"></path></svg>
+          <sc-if value="{{sug.survey}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; color: #FFFFFF; background: #2563EB; border-radius: 999px; padding: 2px 8px">Suggested</span></sc-if>
+        </div>
+        <div><div style="font-size: 16px; font-weight: 600">Survey</div><div style="font-size: 12px; color: #A3ACB9; margin-top: 2px">{{surveySub}}</div></div>
+      </button></sc-if>
+
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 2px; font-size: 11px; font-weight: 300; color: #7D8693; text-align: center">
+      <div>Wi-Fi  SAMSUNG SMBS  ·  Password  smbs2026!</div>
+      <div style="margin-top: 6px; font-weight: 400">Photography &amp; Filming Notice</div>
+      <p style="margin: 0; font-size: 10px; font-weight: 300; line-height: 1.45; color: #7D8693">By registering and visiting Samsung Mobile Business Summit, you consent that Samsung Electronics Co., Ltd, its agents, and licensees may record, use, modify and publish your voice, actions, characteristics, and appearance in any form and in any media, globally and indefinitely, for advertising, publicity, business trade or art purpose, or for any other legal purpose.</p>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ NOW ============ -->
+<sc-if value="{{isNow}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column">
+  <div style="height: 60px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 16px 0 6px">
+    <button onClick="{{goHome}}" aria-label="Back to Home" style="width: 44px; height: 44px; border: 0; background: transparent; color: #F2F4F7; display: grid; place-items: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+    <h1 style="margin: 0; font-family: 'Samsung SS Head', sans-serif; font-size: 20px; font-weight: 600">Now</h1>
+  </div>
+  <div class="scroll" style="flex: 1; overflow-y: auto; padding: 4px 20px 28px; display: flex; flex-direction: column; gap: 16px">
+    <div style="background: linear-gradient(180deg, #14213D 0%, #161A21 100%); border: 1px solid #2A3B5F; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #8AB4FF"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #3CCB8F; animation: pulse 1.6s infinite"></span>IN PROGRESS</div>
+        <div style="font-family: 'Samsung SS Head', sans-serif; font-size: 40px; font-weight: 600; line-height: 1">{{T.clock}}</div>
+      </div>
+      <div>
+        <div style="font-size: 12px; color: #A3ACB9; text-transform: uppercase; letter-spacing: 0.08em">{{cur.type}} · {{curRange}}</div>
+        <div style="font-family: 'Samsung SS Head', sans-serif; font-size: 32px; font-weight: 600; line-height: 1.1; margin-top: 4px"><span style="background: linear-gradient(90deg, #7FD4C8 0%, #4F86F7 100%); -webkit-background-clip: text; background-clip: text; color: transparent">{{cur.title}}</span></div>
+        <div style="font-size: 14px; color: #C3CAD4; margin-top: 6px">{{cur.summary}}</div>
+      </div>
+      <sc-if value="{{curHasSp}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{curSp}}" as="p" hint-placeholder-count="2">
+            <div style="display: flex; gap: 10px; align-items: center">
+              <img src="{{p.img}}" alt="{{p.n}}" style="width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex-shrink: 0">
+              <div style="min-width: 0"><div style="font-size: 14px; font-weight: 700">{{p.n}}</div><div style="font-size: 12px; color: #A3ACB9">{{p.r}} · {{p.c}}</div></div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #C3CAD4">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg>{{cur.place}}
+      </div>
+      <div style="height: 6px; border-radius: 3px; background: #2A303B; overflow: hidden"><div style="{{progressStyle}}"></div></div>
+      <div style="display: flex; justify-content: space-between; font-size: 13px; color: #A3ACB9"><span>{{nextLabel}}</span><span style="color: #F2F4F7; font-weight: 600">{{leftLabel}}</span></div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #A3ACB9; text-transform: uppercase; letter-spacing: 0.08em">What to do now</h2>
+      <sc-for list="{{todo}}" as="t" hint-placeholder-count="3">
+        <div style="display: flex; gap: 12px; align-items: flex-start; background: #161A21; border: 1px solid #2A303B; border-radius: 14px; padding: 14px">
+          <div style="width: 24px; height: 24px; border-radius: 50%; background: #1D2A44; color: #8AB4FF; font-size: 12px; font-weight: 700; display: grid; place-items: center; flex-shrink: 0">{{t.n}}</div>
+          <div style="font-size: 14px">{{t.text}}</div>
+        </div>
+      </sc-for>
+      <button onClick="{{nowCta.go}}" style="height: 52px; border: 0; border-radius: 14px; background: #2563EB; color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer">{{nowCta.label}}</button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #A3ACB9; text-transform: uppercase; letter-spacing: 0.08em">Later today</h2>
+      <sc-for list="{{later}}" as="l" hint-placeholder-count="3">
+        <div style="display: flex; gap: 14px; padding: 10px 2px; border-bottom: 1px solid #222832">
+          <div style="width: 68px; font-size: 13px; color: #A3ACB9; flex-shrink: 0">{{l.time}}</div>
+          <div style="font-size: 14px; font-weight: 500">{{l.title}}</div>
+        </div>
+      </sc-for>
+      <button onClick="{{goAgenda}}" style="height: 44px; border: 1px solid #2A303B; border-radius: 12px; background: transparent; color: #F2F4F7; font-size: 14px; font-weight: 600; cursor: pointer">Full agenda</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ SESSION INFO ============ -->
+<sc-if value="{{isAgenda}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column">
+  <div style="height: 60px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 16px 0 6px">
+    <button onClick="{{goHome}}" aria-label="Back to Home" style="width: 44px; height: 44px; border: 0; background: transparent; color: #F2F4F7; display: grid; place-items: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+    <h1 style="margin: 0; font-family: 'Samsung SS Head', sans-serif; font-size: 20px; font-weight: 600">Session Info</h1>
+  </div>
+  <div style="padding: 0 20px 12px; flex-shrink: 0">
+    <div role="group" aria-label="View" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: #161A21; border: 1px solid #2A303B">
+      <button onClick="{{showAgenda}}" aria-pressed="{{tabAgenda}}" style="{{tabAgendaStyle}}">Agenda</button>
+      <button onClick="{{showSpeakers}}" aria-pressed="{{tabSpeakers}}" style="{{tabSpeakersStyle}}">Speakers</button>
+    </div>
+  </div>
+
+  <sc-if value="{{tabAgenda}}" hint-placeholder-val="{{ true }}">
+  <div class="scroll" style="flex: 1; overflow-y: auto; padding: 0 20px 28px; display: flex; flex-direction: column; gap: 10px">
+    <sc-for list="{{agenda}}" as="a" hint-placeholder-count="6">
+      <div style="{{a.rowStyle}}">
+        <div style="display: flex; gap: 12px; align-items: flex-start">
+          <div style="width: 58px; flex-shrink: 0; padding-top: 3px">
+            <div style="font-size: 13px; font-weight: 700">{{a.time}}</div>
+            <div style="font-size: 12px; color: #A3ACB9">{{a.len}}</div>
+          </div>
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+                <span style="font-family: 'Samsung SS Head', sans-serif; font-size: 19px; font-weight: 700; line-height: 1.2"><span style="background: linear-gradient(90deg, #7FD4C8 0%, #4F86F7 100%); -webkit-background-clip: text; background-clip: text; color: transparent">{{a.title}}</span></span>
+                <sc-if value="{{a.live}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; color: #0E1116; background: #3CCB8F; border-radius: 999px; padding: 2px 8px">LIVE</span></sc-if>
+              </div>
+              <div style="font-size: 12px; color: #A3ACB9; margin-top: 2px">{{a.meta}}</div>
+            </div>
+            <sc-for list="{{a.sp}}" as="p" hint-placeholder-count="1">
+              <div style="display: flex; gap: 12px; align-items: center">
+                <img src="{{p.img}}" alt="{{p.n}}" style="width: 56px; height: 56px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: #1D222B">
+                <div style="min-width: 0">
+                  <div style="font-size: 15px; font-weight: 700">{{p.n}}</div>
+                  <div style="font-size: 12px; color: #D5DAE1; line-height: 1.35">{{p.r}}</div>
+                  <div style="font-size: 12px; color: #A3ACB9">{{p.c}}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+    <p style="margin: 6px 0 0; font-size: 11px; color: #8A93A0; text-align: center">Speakers and run order based on SMBS 2026</p>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{tabSpeakers}}" hint-placeholder-val="{{ false }}">
+  <div class="scroll" style="flex: 1; overflow-y: auto; padding: 0 20px 28px">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <sc-for list="{{speakers}}" as="p" hint-placeholder-count="6">
+        <div style="background: #161A21; border: 1px solid #2A303B; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+          <img src="{{p.img}}" alt="{{p.n}}" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #1D222B">
+          <div style="padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 3px; flex: 1">
+            <div style="font-size: 14px; font-weight: 700; line-height: 1.25">{{p.n}}</div>
+            <div style="font-size: 11px; color: #D5DAE1; line-height: 1.35">{{p.r}}</div>
+            <div style="font-size: 11px; color: #A3ACB9">{{p.c}}</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; padding-top: 6px">
+              <sc-for list="{{p.tags}}" as="t" hint-placeholder-count="1"><span style="font-size: 10px; font-weight: 700; color: #8AB4FF; background: #14213D; border-radius: 999px; padding: 2px 7px">{{t}}</span></sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<!-- ============ EXPERIENCE ZONE ============ -->
+<sc-if value="{{isDemo}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column">
+  <div style="height: 60px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 16px 0 6px">
+    <button onClick="{{goHome}}" aria-label="Back to Home" style="width: 44px; height: 44px; border: 0; background: transparent; color: #F2F4F7; display: grid; place-items: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+    <h1 style="margin: 0; font-family: 'Samsung SS Head', sans-serif; font-size: 20px; font-weight: 600">Experience Zone</h1>
+  </div>
+  <div class="scroll" style="flex: 1; overflow-y: auto; padding: 4px 20px 28px; display: flex; flex-direction: column; gap: 18px">
+    <div style="position: relative; height: 150px; display: grid; place-items: center">
+      <div aria-hidden="true" style="position: absolute; inset: 0 18px; border: 2px solid #3E7BFA; border-radius: 6px"></div>
+      <div aria-hidden="true" style="position: absolute; inset: 10px 8px; border: 2px solid #2BB3C0; border-radius: 6px"></div>
+      <div aria-hidden="true" style="position: absolute; inset: 20px 0; border: 2px solid #6C7BFF; border-radius: 6px; opacity: 0.7"></div>
+      <div style="position: relative; background: #0E1116; padding: 6px 14px; font-family: 'Samsung SS Head', sans-serif; font-size: 34px; font-weight: 600; line-height: 1.05; text-align: center">Experience<br>Zone</div>
+    </div>
+    <div style="font-size: 16px; font-weight: 600; text-align: center">Explore New Samsung Galaxy Products</div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{products}}" as="p" hint-placeholder-count="4">
+        <div style="{{p.rowStyle}}">
+          <button onClick="{{p.toggle}}" aria-expanded="{{p.isOpen}}" style="width: 100%; min-height: 60px; padding: 12px 16px; border: 0; background: transparent; color: #F2F4F7; display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer">
+            <div style="flex: 1; min-width: 0; text-align: center">
+              <div style="font-family: 'Samsung SS Head', sans-serif; font-size: 18px; font-weight: 600">{{p.name}}</div>
+              <sc-if value="{{p.hasSub}}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; color: #A3ACB9; margin-top: 2px">{{p.sub}}</div></sc-if>
+            </div>
+            <div style="{{p.chevStyle}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </button>
+          <sc-if value="{{p.isOpen}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 0 12px 14px; display: flex; flex-direction: column; gap: 10px">
+              <sc-if value="{{p.multi}}" hint-placeholder-val="{{ false }}">
+                <div role="group" aria-label="Choose a product" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 4px; border-radius: 12px; background: #0E1116">
+                  <sc-for list="{{p.groups}}" as="gr" hint-placeholder-count="2">
+                    <button onClick="{{gr.pick}}" aria-pressed="{{gr.on}}" style="{{gr.style}}">{{gr.label}}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <div onTouchStart="{{p.touchStart}}" onTouchEnd="{{p.touchEnd}}" style="position: relative; border-radius: 12px; overflow: hidden; background: #FFFFFF">
+                <img src="{{p.img}}" alt="{{p.alt}}" style="display: block; width: 100%; height: auto; aspect-ratio: 1000 / 1419">
+                <sc-if value="{{p.many}}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{p.prev}}" aria-label="Previous page" style="{{p.prevStyle}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+                  <button onClick="{{p.next}}" aria-label="Next page" style="{{p.nextStyle}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+                </sc-if>
+              </div>
+              <sc-if value="{{p.many}}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 8px">
+                  <sc-for list="{{p.dots}}" as="dt" hint-placeholder-count="3"><span style="{{dt.style}}"></span></sc-for>
+                  <span style="font-size: 12px; color: #A3ACB9; margin-left: 6px">{{p.pageLabel}}</span>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{expDone}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="height: 56px; border-radius: 14px; border: 1px solid #2E6B52; background: #133528; color: #3CCB8F; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Sticker collected</div>
+    </sc-if>
+    <sc-if value="{{expTodo}}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{collectExp}}" style="height: 56px; border: 0; border-radius: 14px; background: #2563EB; color: #FFFFFF; font-family: 'Samsung SS Head', sans-serif; font-size: 18px; font-weight: 600; cursor: pointer">Collect your sticker here!</button>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ STAMP RALLY ============ -->
+<sc-if value="{{isRally}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column; background: linear-gradient(180deg, #0E1116 0%, #0E1116 55%, #0D2A2C 100%)">
+  <div style="height: 60px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 16px 0 6px">
+    <button onClick="{{goHome}}" aria-label="Back to Home" style="width: 44px; height: 44px; border: 0; background: transparent; color: #F2F4F7; display: grid; place-items: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+    <h1 style="margin: 0; font-family: 'Samsung SS Head', sans-serif; font-size: 20px; font-weight: 600">Stamp Rally</h1>
+  </div>
+  <div class="scroll" style="flex: 1; overflow-y: auto; padding: 0 20px 28px; display: flex; flex-direction: column; gap: 16px">
+    <div style="text-align: center; padding: 6px 0 2px">
+      <div style="font-family: 'Samsung SS Head', sans-serif; font-size: 30px; font-weight: 600; line-height: 1.12">Collect Stickers &amp;<br>Win a Prize</div>
+      <div style="font-size: 14px; color: #A3ACB9; margin-top: 8px">{{stampCount}} of 3 stickers collected</div>
+    </div>
+
+    <div style="background: rgba(22,26,33,0.85); border: 1px solid #2A303B; border-radius: 16px; padding: 6px 14px">
+      <sc-for list="{{missions}}" as="m" hint-placeholder-count="3">
+        <div style="{{m.rowStyle}}">
+          <div style="flex: 1; min-width: 0">
+            <div style="font-size: 12px; font-weight: 700; color: #8AB4FF">Mission {{m.n}}</div>
+            <div style="font-size: 14px; margin-top: 2px">{{m.text}}</div>
+          </div>
+          <sc-if value="{{m.done}}" hint-placeholder-val="{{ false }}">
+            <span style="display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: #3CCB8F; flex-shrink: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Done</span>
+          </sc-if>
+          <sc-if value="{{m.linkOut}}" hint-placeholder-val="{{ false }}">
+            <a href="{{surveyUrl}}" target="_blank" rel="noopener" onClick="{{markSurvey}}" style="flex-shrink: 0; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #2563EB; color: #8AB4FF; font-size: 13px; font-weight: 600; display: flex; align-items: center; text-decoration: none">{{m.action}}</a>
+          </sc-if>
+          <sc-if value="{{m.btn}}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{m.go}}" style="flex-shrink: 0; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #2563EB; background: transparent; color: #8AB4FF; font-size: 13px; font-weight: 600; cursor: pointer">{{m.action}}</button>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{stamps}}" as="s" hint-placeholder-count="3">
+        <div style="{{s.cellStyle}}">
+          <sc-if value="{{s.done}}" hint-placeholder-val="{{ false }}">
+            <div aria-hidden="true" style="position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 50%; background: #3CCB8F; color: #0E1116; display: grid; place-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
+          </sc-if>
+          <div style="font-family: 'Samsung SS Head', sans-serif; font-size: 16px; font-weight: 600; line-height: 1.2; text-align: center; white-space: pre-line">{{s.label}}</div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="font-family: 'Samsung SS Head', sans-serif; font-size: 20px; font-weight: 600; line-height: 1.25; text-align: center">Complete all missions<br>and get a surprise gift!</div>
+
+    <sc-if value="{{canClaim}}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{goPrize}}" style="{{claimStyle}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1.5"></rect><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"></path></svg>{{claimLabel}}</button>
+    </sc-if>
+    <button onClick="{{resetDemo}}" style="align-self: center; height: 40px; padding: 0 14px; border: 0; background: transparent; color: #8A93A0; font-size: 12px; text-decoration: underline; cursor: pointer">Reset demo stickers</button>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ PRIZE ============ -->
+<sc-if value="{{isPrize}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column; background: linear-gradient(180deg, #0F2A22 0%, #0E1116 60%)">
+  <div style="height: 60px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 16px 0 6px">
+    <button onClick="{{goRally}}" aria-label="Back to Stamp Rally" style="width: 44px; height: 44px; border: 0; background: transparent; color: #F2F4F7; display: grid; place-items: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+    <h1 style="margin: 0; font-family: 'Samsung SS Head', sans-serif; font-size: 20px; font-weight: 600">Your gift</h1>
+  </div>
+  <div style="flex: 1; padding: 8px 24px 28px; display: flex; flex-direction: column; gap: 18px; align-items: center; text-align: center">
+    <div aria-hidden="true" style="width: 96px; height: 96px; border-radius: 28px; background: #3CCB8F; color: #0E1116; display: grid; place-items: center; margin-top: 12px"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="1.5"></rect><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"></path></svg></div>
+    <div>
+      <div style="font-family: 'Samsung SS Head', sans-serif; font-size: 28px; font-weight: 600; line-height: 1.15">{{prizeTitle}}</div>
+      <div style="font-size: 15px; color: #C3CAD4; margin-top: 6px">Show this screen to a staff member at the info desk.</div>
+    </div>
+    <div style="width: 100%; background: #161A21; border: 1px solid #2A303B; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box">
+      <div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: #A3ACB9">Guest</span><span style="font-weight: 600">{{userName}}</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: #A3ACB9">Guaranteed gift</span><span style="{{giftAStyle}}">{{giftA}}</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: #A3ACB9">Surprise gift</span><span style="{{giftBStyle}}">{{giftB}}</span></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px"><span style="color: #A3ACB9">Live check</span><span style="font-family: 'Samsung SS Head', sans-serif; font-size: 22px; font-weight: 600; color: #3CCB8F">{{liveClock}}</span></div>
+      <div style="font-size: 11px; color: #8A93A0; text-align: left">The ticking clock shows this is a live screen, not a screenshot. Gift items to be confirmed.</div>
+    </div>
+    <sc-if value="{{redeemed}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="width: 100%; height: 56px; border-radius: 14px; background: #1D222B; border: 1px solid #3CCB8F; color: #3CCB8F; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Handed over · {{redeemedAt}}</div>
+    </sc-if>
+    <sc-if value="{{notRedeemed}}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{redeem}}" style="width: 100%; height: 56px; border-radius: 14px; border: 1px dashed #5B6472; background: transparent; color: #D5DAE1; font-size: 14px; font-weight: 600; cursor: pointer">Staff only · Confirm handover</button>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ SURVEY (fallback while no link is set) ============ -->
+<sc-if value="{{isSurvey}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column">
+  <div style="height: 60px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 16px 0 6px">
+    <button onClick="{{goHome}}" aria-label="Back to Home" style="width: 44px; height: 44px; border: 0; background: transparent; color: #F2F4F7; display: grid; place-items: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+    <h1 style="margin: 0; font-family: 'Samsung SS Head', sans-serif; font-size: 20px; font-weight: 600">Survey</h1>
+  </div>
+  <div style="flex: 1; padding: 40px 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+    <div aria-hidden="true" style="width: 80px; height: 80px; border-radius: 22px; background: #161A21; border: 1px solid #2A303B; color: #8AB4FF; display: grid; place-items: center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="18" rx="2"></rect><path d="M9 3.5h6v3H9zM8.5 11l1.5 1.5 3-3M8.5 16.5h7"></path></svg></div>
+    <div style="font-family: 'Samsung SS Head', sans-serif; font-size: 24px; font-weight: 600">Complete the survey,<br>get a guaranteed gift</div>
+    <div style="font-size: 15px; color: #C3CAD4">The survey opens in a new tab. [Survey link to be added]</div>
+    <sc-if value="{{surveyDone}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="width: 100%; height: 52px; border-radius: 14px; border: 1px solid #2E6B52; background: #133528; color: #3CCB8F; font-weight: 700; display: flex; align-items: center; justify-content: center; box-sizing: border-box">Survey sticker collected</div>
+    </sc-if>
+    <sc-if value="{{surveyOpen}}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{markSurvey}}" style="width: 100%; height: 52px; border: 1px dashed #5B6472; border-radius: 14px; background: transparent; color: #D5DAE1; font-size: 14px; font-weight: 600; cursor: pointer">Demo · Mark survey as done</button>
+    </sc-if>
+    <button onClick="{{goRally}}" style="width: 100%; height: 48px; border: 1px solid #2A303B; border-radius: 14px; background: transparent; color: #F2F4F7; font-size: 15px; font-weight: 600; cursor: pointer">See my stickers</button>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ LIVE Q&A ============ -->
+<sc-if value="{{isQa}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column">
+  <div style="height: 60px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 16px 0 6px">
+    <button onClick="{{goHome}}" aria-label="Back to Home" style="width: 44px; height: 44px; border: 0; background: transparent; color: #F2F4F7; display: grid; place-items: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+    <h1 style="margin: 0; font-family: 'Samsung SS Head', sans-serif; font-size: 20px; font-weight: 600">Live Q&amp;A</h1>
+  </div>
+  <div class="scroll" style="flex: 1; overflow-y: auto; padding: 4px 20px 28px; display: flex; flex-direction: column; gap: 16px">
+    <div style="background: #161A21; border: 1px solid #2A303B; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #8AB4FF">
+        <span aria-hidden="true" style="{{qa.dotStyle}}"></span>{{qa.tag}}
+      </div>
+      <div style="font-family: 'Samsung SS Head', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.15"><span style="background: linear-gradient(90deg, #7FD4C8 0%, #4F86F7 100%); -webkit-background-clip: text; background-clip: text; color: transparent">{{qa.title}}</span></div>
+      <div style="font-size: 14px; color: #A3ACB9">{{qa.sub}}</div>
+    </div>
+
+    <sc-if value="{{qa.open}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <label for="qaText" style="font-size: 13px; font-weight: 600; color: #D5DAE1">Your question</label>
+      <textarea id="qaText" rows="4" maxlength="200" placeholder="Ask the speakers anything" value="{{qa.text}}" onInput="{{qaInput}}" style="padding: 14px 16px; border-radius: 14px; background: #161A21; color: #F2F4F7; font-size: 16px; font-family: inherit; line-height: 1.4; box-sizing: border-box; width: 100%; border: 1px solid #3A424F; resize: none"></textarea>
+      <div id="qaCount" style="align-self: flex-end; font-size: 12px; color: #A3ACB9">{{qa.count}} / 200</div>
+      <label for="qaName" style="font-size: 13px; font-weight: 600; color: #D5DAE1">Name <span style="font-weight: 400; color: #A3ACB9">(optional)</span></label>
+      <input id="qaName" type="text" autocomplete="off" placeholder="Leave blank to stay anonymous" value="{{qa.name}}" onInput="{{qaNameInput}}" style="height: 50px; padding: 0 16px; border-radius: 14px; background: #161A21; color: #F2F4F7; font-size: 16px; font-family: inherit; box-sizing: border-box; width: 100%; border: 1px solid #3A424F">
+      <button type="button" onClick="{{qaSend}}" style="margin-top: 6px; height: 54px; border: 0; border-radius: 14px; background: #2563EB; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer">Send question</button>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{qa.closed}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="padding: 16px; border-radius: 16px; background: #161A21; border: 1px dashed #3A424F; font-size: 14px; color: #C3CAD4">{{qa.closedMsg}}</div>
+    </sc-if>
+
+    <sc-if value="{{qa.justSent}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 16px; background: #133528; border: 1px solid #2E6B52; animation: rise .3s ease">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3CCB8F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+      <div><div style="font-size: 15px; font-weight: 700; color: #3CCB8F">Question received</div><div style="font-size: 13px; color: #C3CAD4; margin-top: 2px">We collect questions during the session and answer a selection afterwards.</div></div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{qa.hasMine}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.04em; color: #A3ACB9">MY QUESTIONS ({{qa.mineCount}})</div>
+      <sc-for list="{{qa.mine}}" as="q" hint-placeholder-count="2">
+        <div style="padding: 14px; border-radius: 14px; background: #161A21; border: 1px solid #2A303B; display: flex; flex-direction: column; gap: 6px">
+          <div style="font-size: 15px; color: #F2F4F7; line-height: 1.4; word-break: break-word">{{q.text}}</div>
+          <div style="font-size: 12px; color: #7D8693">{{q.meta}}</div>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ TOAST ============ -->
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+  <div role="status" style="position: absolute; left: 20px; right: 20px; bottom: 28px; height: 52px; border-radius: 14px; background: #F2F4F7; color: #0E1116; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.45); animation: rise .25s ease"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#138A5B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{toast}}</div>
+</sc-if>
+
+</div>
+
+</script>
+<script>
+(function () {
+"use strict";
+
+/* ====================================================================
+   설정 (CONFIG) — 현장 URL이 정해지면 아래 두 줄만 바꾸면 됩니다.
+   ==================================================================== */
+var CONFIG = {
+  livePollUrl: "",          // Live Poll 웹페이지 URL (예: "https://...")
+  aiTranslationUrl: "",     // AI Translation 웹페이지 URL (예: "https://...")
+  surveyUrl: "https://docs.google.com/forms/d/e/1FAIpQLSes5hu5JfsbCYKl-hWe9AcZaXCKWkrn4pxHO_WuJsLOlXouaw/closedform",
+  demoTime: "session"       // 시작 시각: "reception" | "session" | "networking"  (주소 뒤에 ?time=reception 으로도 변경 가능)
+};
+
+var TIMES = {
+  reception: { clock: "2:20 PM", min: 20 },
+  session: { clock: "3:52 PM", min: 112 },
+  networking: { clock: "5:05 PM", min: 185 }
+};
+var ORDER = ["reception", "session", "networking"];
+var SPK = {
+  cho: { n: "Seong Cho", r: "EVP, Head of Strategic Marketing Office", c: "Samsung Electronics", img: "assets/a3ee3e9ade3e9a3b4eed969465c23ada.jpg" },
+  park: { n: "Jerry Park", r: "EVP & GM, Head of Global Mobile B2B Team", c: "Samsung Electronics", img: "assets/dfc6c643253fa8f2ba9664d327dd0c20.jpg" },
+  tim: { n: "Timothy Hospedales", r: "VP, Head of Europe AI Centre", c: "Samsung Electronics", img: "assets/03c01b300dce4d0c948ace33e46ebf67.jpg" },
+  sean: { n: "Sean Ginevan", r: "Head of Global Technology Partnerships, Android Enterprise", c: "Google", img: "assets/83041e68ae85dcb7b18da07d1f4c5afd.jpg" },
+  philip: { n: "Philip Lander", r: "VP, Head of Mobile B2B", c: "Samsung Electronics Europe", img: "assets/d778f3c963cb77bdc453b73f597f05ba.jpg" },
+  sarah: { n: "Sarah Rench", r: "Global AI & Mobile Security Lead", c: "Avanade", img: "assets/efde10055c17b97fa659592f8bb4cf1b.jpg" },
+  thomas: { n: "Thomas Tschersich", r: "CSO Deutsche Telekom AG & CEO Telekom Security", c: "Telekom Security", img: "assets/b1c5998ee9021c42fcde36707afe0e40.jpg" },
+  madeline: { n: "Madeline Sampson", r: "B2B Product Manager", c: "Samsung Electronics Europe", img: "assets/cc3b18a55d366447dc9df78937b87785.jpg" },
+  daniel: { n: "Daniel Blanco Hortal", r: "Area Director", c: "Quirónsalud", img: "assets/8d55a3bf9f8bbbb8db0cc3c91f32d483.jpg" },
+  guillaume: { n: "Guillaume Lambert", r: "Director", c: "ACMOSS", img: "assets/d6bf05ce6c8d8cd2699bf6389f5f64e9.jpg" }
+};
+var SPK_ORDER = ["cho", "park", "tim", "sean", "philip", "sarah", "thomas", "madeline", "daniel", "guillaume"];
+var AGENDA = [
+  { id: "rec", s: 0, e: 60, title: "Reception", type: "Registration", place: "Foyer", sub: "Registration & welcome drinks", summary: "Badge pick-up, welcome drinks and early access to the Experience Zone.", sp: [] },
+  { id: "mc", s: 60, e: 63, title: "Opening", type: "MC", place: "Auditorium", sub: "Welcome from the MC", summary: "The MC opens the summit and walks through today's flow.", sp: [] },
+  { id: "welcome", s: 63, e: 68, title: "Welcome Speech", type: "Speech", place: "Auditorium", sub: "Session 1", sp: ["cho"] },
+  { id: "key", s: 68, e: 78, title: "Opening Keynote", type: "Keynote", place: "Auditorium", sub: "Session 2", sp: ["park"] },
+  { id: "ai", s: 78, e: 93, title: "AI Session", type: "Talk", place: "Auditorium", sub: "Session 3", sp: ["tim"] },
+  { id: "partner", s: 93, e: 108, title: "Partner Speech", type: "Partner", place: "Auditorium", sub: "Session 4", sp: ["sean"] },
+  { id: "panel", s: 108, e: 138, title: "Panel Discussion", type: "Panel", place: "Auditorium", sub: "Session 5", sp: ["philip", "sarah", "sean", "thomas"] },
+  { id: "prod", s: 138, e: 148, title: "Product Session", type: "Product", place: "Auditorium", sub: "Session 6", sp: ["madeline"] },
+  { id: "cust", s: 148, e: 158, title: "Customer Story", type: "Customer", place: "Auditorium", sub: "Session 7", sp: ["daniel", "guillaume"] },
+  { id: "close", s: 158, e: 160, title: "Closing", type: "MC", place: "Auditorium", sub: "Wrap-up", summary: "Wrap-up and what's next.", sp: [] },
+  { id: "net", s: 160, e: 240, title: "Networking & Demos", type: "Networking", place: "Lobby", sub: "Tapas & hands-on demos", summary: "Tapas, conversations and hands-on demos in the lobby.", sp: [] }
+];
+AGENDA.forEach(function (a) {
+  if (!a.summary) {
+    var names = a.sp.map(function (k) { return SPK[k].n; });
+    a.summary = "With " + (names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names[0]) + ".";
+  }
+});
+var PRODUCTS = [
+  { id: "ee", name: "Galaxy Enterprise Edition", sub: "Galaxy S26  |  Galaxy Book6", groups: [{ label: "Galaxy S26 Series", imgs: ["assets/2124524aae425aadd322298de163f25e.jpg", "assets/6d3cb5d02379d9428caa82fbe4ff2730.jpg", "assets/0037c2546ee8813e729f26a89bcc8f87.jpg", "assets/d529fff132b83e1d0127ac978faa95e0.jpg"] }, { label: "Galaxy Book6", imgs: ["assets/4f93c6c54fac42c0eb0572c9fe1bb177.jpg", "assets/f1cff0c0a70f52d113dfae3b18472b63.jpg", "assets/4d69f4db6d74a8d36780b074d18c2c3d.jpg"] }] },
+  { id: "rug", name: "Galaxy Rugged Series", sub: "", groups: [{ label: "Galaxy Rugged Series", imgs: ["assets/e5a724b44a6ddd416157e382af971069.jpg", "assets/6c6f1b055290f596ba97e4a87ee858aa.jpg", "assets/a1a7ae520d28e517edfa9ba1bfc13676.jpg"] }] },
+  { id: "knox", name: "Knox Suite", sub: "", groups: [{ label: "Knox Suite", imgs: ["assets/621b7254987485b1f00359e652f4602a.jpg", "assets/b67d3f725cf530bc27e63eb6ec25710b.jpg", "assets/c4ee0e9bb8885b3250c027bde682119f.jpg", "assets/68286a214081b3ecdc3de6c77b2f0564.jpg"] }] },
+  { id: "xr", name: "Galaxy XR", sub: "", groups: [{ label: "Galaxy XR", imgs: ["assets/edb801d81ed868cb6a0622fa94105a12.jpg"] }] }
+];
+var LANGS = [
+  { id: "en", label: "English" }, { id: "de", label: "German" }, { id: "fr", label: "French" }, { id: "es", label: "Spanish" }, { id: "it", label: "Italian" }
+];
+var CAPS = {
+  en: ["Thanks, everyone. Let's start with what keeps IT leaders up at night.", "Most teams we talk to manage thousands of devices across many countries.", "With Knox Suite, policies are applied the moment a device is switched on.", "And with Galaxy Enterprise Edition, you get longer security updates on top.", "So the question is no longer whether a device is secure on day one.", "It's whether it stays secure, and productive, for its whole life cycle."],
+  de: ["Danke an alle. Beginnen wir mit dem, was IT-Verantwortlichen den Schlaf raubt.", "Die meisten Teams, mit denen wir sprechen, verwalten Tausende Geräte in vielen Ländern.", "Mit Knox Suite werden Richtlinien angewendet, sobald ein Gerät eingeschaltet wird.", "Und mit Galaxy Enterprise Edition erhalten Sie zusätzlich längere Sicherheitsupdates.", "Die Frage ist also nicht mehr, ob ein Gerät am ersten Tag sicher ist.", "Sondern ob es über seinen gesamten Lebenszyklus sicher und produktiv bleibt."],
+  fr: ["Merci à tous. Commençons par ce qui empêche les responsables IT de dormir.", "La plupart des équipes que nous rencontrons gèrent des milliers d'appareils dans de nombreux pays.", "Avec Knox Suite, les règles s'appliquent dès qu'un appareil est allumé.", "Et avec Galaxy Enterprise Edition, vous bénéficiez en plus de mises à jour de sécurité plus longues.", "La question n'est donc plus de savoir si un appareil est sécurisé le premier jour.", "Mais s'il reste sécurisé et productif pendant tout son cycle de vie."],
+  es: ["Gracias a todos. Empecemos por lo que quita el sueño a los responsables de TI.", "La mayoría de los equipos con los que hablamos gestionan miles de dispositivos en muchos países.", "Con Knox Suite, las políticas se aplican en cuanto se enciende el dispositivo.", "Y con Galaxy Enterprise Edition, además obtiene actualizaciones de seguridad más largas.", "Así que la pregunta ya no es si un dispositivo es seguro el primer día.", "Sino si sigue siendo seguro y productivo durante todo su ciclo de vida."],
+  it: ["Grazie a tutti. Iniziamo da ciò che toglie il sonno ai responsabili IT.", "La maggior parte dei team con cui parliamo gestisce migliaia di dispositivi in molti paesi.", "Con Knox Suite, le policy vengono applicate non appena il dispositivo viene acceso.", "E con Galaxy Enterprise Edition ottieni in più aggiornamenti di sicurezza più lunghi.", "Quindi la domanda non è più se un dispositivo è sicuro il primo giorno.", "Ma se resta sicuro e produttivo per tutto il suo ciclo di vita."]
+};
+var TERM_RE = /(Galaxy Enterprise Edition|Knox Suite)/;
+var FONT_SIZES = [16, 19, 23];
+
+function fmt(min) {
+  var h = 14 + Math.floor(min / 60);
+  var m = min % 60;
+  var h12 = h > 12 ? h - 12 : h;
+  return h12 + ":" + (m < 10 ? "0" + m : m) + " PM";
+}
+
+
+
+/* ---------- Live Q&A 저장소 (이 브라우저 안에만 저장되는 시연용) ---------- */
+var QA_KEY = "smbs2027_qa_v1";
+function loadQa() {
+  try { var v = JSON.parse(localStorage.getItem(QA_KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+}
+function saveQa(list) {
+  try { localStorage.setItem(QA_KEY, JSON.stringify(list)); } catch (e) {}
+}
+
+/* ---------- 상태 관리 기반 클래스 ---------- */
+var requestRender = function () {};
+class DCLogic {
+  constructor(props) { this.props = props; this.state = {}; }
+  setState(o) {
+    var keys = Object.keys(o);
+    this.state = Object.assign({}, this.state || {}, o);
+    // 1초 타이머(tick)는 시계가 보이는 Prize 화면에서만 화면을 다시 그린다
+    if (keys.length === 1 && keys[0] === "tick" && this.state.screen !== "prize") return;
+    requestRender();
+  }
+  openLink(url, label) {
+    url = String(url || "").trim();
+    if (!/^https?:\/\//i.test(url)) { this.toast(label + " link will be available at the event"); return; }
+    var w = null;
+    try { w = window.open(url, "_blank", "noopener"); } catch (e) {}
+    if (!w) { window.location.href = url; }
+  }
+}
+
+class Component extends DCLogic {
+  componentDidMount() {
+    var self = this;
+    this.timer = setInterval(function () {
+      var t = (self.state && self.state.tick) || 0;
+      self.setState({ tick: t + 1 });
+    }, 1000);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+    clearTimeout(this.tt);
+  }
+  st() {
+    return Object.assign({
+      screen: this.props.startScreen || "login", email: "", emailError: false, timeKey: null,
+      expDone: false, photoDone: false, surveyDone: false,
+      infoTab: "agenda", openProd: null, prodGroup: 0, prodImg: 0, lang: "en", fontStep: 1, keepOn: true, preview: false,
+      tick: 0, liveStart: 0, redeemed: false, redeemedAt: "", toast: "", qaText: "", qaName: "", qaJustSent: false, qaList: loadQa()
+    }, this.state || {});
+  }
+  toast(msg) {
+    var self = this;
+    this.setState({ toast: msg });
+    clearTimeout(this.tt);
+    this.tt = setTimeout(function () { self.setState({ toast: "" }); }, 2400);
+  }
+  tryEnter() {
+    var el = document.getElementById("email");
+    var v = String((el ? el.value : this.st().email) || "").trim();
+    if (el) this.state.email = v;
+    var ok = /^[^\s@]+@[^\s@]+$/.test(v);
+    this.setState(ok ? { screen: "home", emailError: false } : { emailError: true });
+  }
+  renderVals() {
+    var self = this;
+    var s = this.st();
+    var set = function (o) { self.setState(o); };
+    var go = function (k) { return function () { var o = { screen: k, qaJustSent: false }; set(o); }; };
+
+    var surveyUrl = String(this.props.surveyUrl || "https://docs.google.com/forms/d/e/1FAIpQLSes5hu5JfsbCYKl-hWe9AcZaXCKWkrn4pxHO_WuJsLOlXouaw/closedform").trim();
+    var hasSurveyUrl = surveyUrl !== "";
+
+    var tk = s.timeKey || this.props.demoTime || "reception";
+    var T = TIMES[tk];
+    var now = T.min;
+
+    var curIdx = 0;
+    AGENDA.forEach(function (a, i) { if (now >= a.s && now < a.e) curIdx = i; });
+    var cur = AGENDA[curIdx];
+    var nxt = AGENDA[curIdx + 1];
+    var pct = Math.round(((now - cur.s) / (cur.e - cur.s)) * 100);
+    var left = cur.e - now;
+    var nextLabel = nxt ? ("Next · " + nxt.title + " at " + fmt(nxt.s)) : "Event closes at 6:00 PM";
+    if (tk === "reception") nextLabel = "Main session starts at 3:00 PM";
+
+    // stickers
+    var markSurvey = function () {
+      if (s.surveyDone) return;
+      setTimeout(function () { self.setState({ surveyDone: true }); self.toast("Sticker collected · Survey"); }, 400);
+    };
+    var stampDefs = [
+      { label: "Survey", done: s.surveyDone },
+      { label: "Experience\nZone", done: s.expDone },
+      { label: "Photo\nZone", done: s.photoDone }
+    ];
+    var stampCount = stampDefs.filter(function (d) { return d.done; }).length;
+    var allDone = stampCount === 3;
+    var stamps = stampDefs.map(function (d) {
+      return {
+        label: d.label, done: d.done,
+        cellStyle: "position: relative; height: 112px; padding: 10px; border-radius: 16px; display: grid; place-items: center; box-sizing: border-box; " + (d.done ? "background: linear-gradient(160deg, #1D3B5C 0%, #163A33 100%); border: 1px solid #3CCB8F" : "background: #1A1F27; border: 1px solid #343B47")
+      };
+    });
+    var missionRow = "display: flex; align-items: center; gap: 12px; padding: 12px 0; ";
+    var missions = [
+      { n: 1, text: "Complete the Survey, get a guaranteed gift", done: s.surveyDone, action: "Take survey", useLink: hasSurveyUrl, go: go("survey") },
+      { n: 2, text: "Visit the Experience Zone", done: s.expDone, action: "Go", useLink: false, go: go("demo") },
+      { n: 3, text: "Take a photo at the Photo Zone", done: s.photoDone, action: "Collect", useLink: false, go: function () { set({ photoDone: true }); self.toast("Sticker collected · Photo Zone"); } }
+    ].map(function (m, i) {
+      return {
+        n: m.n, text: m.text, done: m.done, action: m.action, go: m.go,
+        linkOut: !m.done && m.useLink, btn: !m.done && !m.useLink,
+        rowStyle: missionRow + (i < 2 ? "border-bottom: 1px solid #262C36" : "")
+      };
+    });
+
+    // tiles
+    var sugKeys = tk === "session" ? ["qa", "poll", "live"] : (tk === "networking" ? ["survey", "rally"] : ["demo"]);
+    var baseTile = "display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-height: 96px; padding: 12px 16px; border-radius: 18px; color: #F2F4F7; text-align: left; text-decoration: none; cursor: pointer; box-sizing: border-box; ";
+    var tile = {}, sug = {};
+    ["now", "agenda", "demo", "rally", "survey", "live", "qa", "poll"].forEach(function (k) {
+      var on = sugKeys.indexOf(k) >= 0;
+      sug[k] = on;
+      tile[k] = baseTile + (on ? "background: #14213D; border: 1px solid #2563EB" : "background: #161A21; border: 1px solid #2A303B");
+    });
+
+    // now screen
+    var todo, nowCta;
+    if (tk === "reception") {
+      todo = ["Pick up your badge at the registration desk.", "Visit the Experience Zone before doors open and collect your sticker.", "Auditorium doors open at 2:50 PM. Open AI Translation once seated."];
+      nowCta = { label: "Go to Experience Zone", go: go("demo") };
+    } else if (tk === "session") {
+      todo = ["Open AI Translation and pick your language.", "Send your questions in Live Q&A.", "Join the Live Poll when the speaker opens it."];
+      nowCta = { label: "Open AI Translation", go: function () { self.openLink(CONFIG.aiTranslationUrl, "AI Translation"); } };
+    } else {
+      todo = ["Complete the survey for a guaranteed gift.", "Visit the Experience Zone and the Photo Zone for your stickers.", "Collect all 3 stickers to get a surprise gift."];
+      nowCta = { label: "Go to Stamp Rally", go: go("rally") };
+    }
+    todo = todo.map(function (t, i) { return { n: i + 1, text: t }; });
+    var later = AGENDA.slice(curIdx + 1, curIdx + 4).map(function (a) { return { time: fmt(a.s), title: a.title }; });
+    if (later.length === 0) later = [{ time: "6:00 PM", title: "Event closes" }];
+
+    // agenda
+    var agenda = AGENDA.map(function (a, i) {
+      var past = now >= a.e, live = i === curIdx;
+      var sp = a.title.indexOf(" ");
+      return {
+        time: fmt(a.s), len: (a.e - a.s) + " min", title: a.title,
+        w1: sp > 0 ? a.title.slice(0, sp) : a.title, w2: sp > 0 ? a.title.slice(sp + 1) : "",
+        meta: a.type + " · " + a.place, live: live,
+        sp: a.sp.map(function (k) { return SPK[k]; }),
+        rowStyle: "padding: 14px; border-radius: 14px; background: " + (live ? "#14213D" : "#161A21") + "; border: 1px solid " + (live ? "#2563EB" : "#2A303B") + "; opacity: " + (past ? "0.55" : "1")
+      };
+    });
+    var speakers = SPK_ORDER.map(function (k) {
+      var tags = AGENDA.filter(function (a) { return a.sp.indexOf(k) >= 0; }).map(function (a) { return a.title; });
+      return Object.assign({}, SPK[k], { tags: tags });
+    });
+    var tabSel = "height: 40px; border: 0; border-radius: 9px; font-size: 14px; font-weight: 700; cursor: pointer; ";
+    var tabSpk = s.infoTab === "speakers";
+
+    // experience zone
+    var products = PRODUCTS.map(function (p) {
+      var open = s.openProd === p.id;
+      var gi = open ? Math.min(s.prodGroup, p.groups.length - 1) : 0;
+      var g = p.groups[gi];
+      var n = g.imgs.length;
+      var ii = open ? Math.min(s.prodImg, n - 1) : 0;
+      var goImg = function (d) { return function () { set({ prodImg: (ii + d + n) % n }); }; };
+      var navBtn = "position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(14,17,22,0.72); color: #FFFFFF; display: grid; place-items: center; cursor: pointer; ";
+      return {
+        name: p.name, sub: p.sub, hasSub: p.sub !== "", isOpen: open,
+        toggle: function () { set({ openProd: open ? null : p.id, prodGroup: 0, prodImg: 0 }); },
+        multi: p.groups.length > 1, many: n > 1,
+        groups: p.groups.map(function (gr, j) {
+          var on = j === gi;
+          return { label: gr.label, on: on, pick: function () { set({ prodGroup: j, prodImg: 0 }); }, style: "height: 40px; border: 0; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; " + (on ? "background: #2563EB; color: #FFFFFF" : "background: transparent; color: #C3CAD4") };
+        }),
+        img: g.imgs[ii], alt: g.label + ", page " + (ii + 1) + " of " + n,
+        prev: goImg(-1), next: goImg(1),
+        prevStyle: navBtn + "left: 8px", nextStyle: navBtn + "right: 8px",
+        touchStart: function (e) { self.tx = e.touches && e.touches[0] ? e.touches[0].clientX : null; },
+        touchEnd: function (e) {
+          if (self.tx == null || !e.changedTouches || !e.changedTouches[0]) return;
+          var dx = e.changedTouches[0].clientX - self.tx; self.tx = null;
+          if (n > 1 && Math.abs(dx) > 40) goImg(dx < 0 ? 1 : -1)();
+        },
+        dots: g.imgs.map(function (u, j) { return { style: "width: " + (j === ii ? "18px" : "6px") + "; height: 6px; border-radius: 3px; background: " + (j === ii ? "#8AB4FF" : "#3A424F") + "; transition: width .2s" }; }),
+        pageLabel: (ii + 1) + " / " + n,
+        rowStyle: "border-radius: 14px; background: #161A21; border: 1px solid " + (open ? "#3E7BFA" : "#3A424F"),
+        chevStyle: "color: #A3ACB9; transition: transform .2s; transform: rotate(" + (open ? "180deg" : "0deg") + ")"
+      };
+    });
+
+
+    // live Q&A
+    var qaOpen = tk === "session";
+    var qaText = s.qaText || "", qaName = s.qaName || "";
+    var qaSpeakers = cur.sp.map(function (k) { return SPK[k].n; }).join(", ");
+    var qaMine = (s.qaList || []).slice().reverse().slice(0, 20).map(function (q) {
+      return { text: q.text, meta: (q.name || "Anonymous") + " · " + q.session + " · " + q.time };
+    });
+    var qa = {
+      open: qaOpen, closed: !qaOpen,
+      tag: qaOpen ? "LIVE NOW" : (tk === "reception" ? "UPCOMING" : "ENDED"),
+      dotStyle: "width: 8px; height: 8px; border-radius: 50%; background: " + (qaOpen ? "#3CCB8F; animation: pulse 1.6s infinite" : "#5B6472"),
+      title: qaOpen ? cur.title : "Main sessions",
+      sub: qaOpen ? ((qaSpeakers ? qaSpeakers + " · " : "") + cur.place) : (tk === "reception" ? "3:00 PM · Auditorium" : "Closed"),
+      closedMsg: tk === "reception" ? "Live Q&A opens when the main sessions start at 3:00 PM." : "The main sessions have ended. Thank you for your questions.",
+      text: qaText, name: qaName, count: qaText.length,
+      justSent: !!s.qaJustSent,
+      hasMine: qaMine.length > 0, mineCount: (s.qaList || []).length, mine: qaMine
+    };
+    var qaInput = function (e) {
+      self.state.qaText = e.target.value;
+      var c = document.getElementById("qaCount");
+      if (c) c.textContent = e.target.value.length + " / 200";
+    };
+    var qaNameInput = function (e) { self.state.qaName = e.target.value; };
+    var qaSend = function () {
+      var tEl = document.getElementById("qaText"), nEl = document.getElementById("qaName");
+      var text = String(tEl ? tEl.value : (self.state.qaText || "")).trim().slice(0, 200);
+      var name = String(nEl ? nEl.value : (self.state.qaName || "")).trim().slice(0, 40);
+      if (!text) { self.toast("Please type a question first"); return; }
+      var d2 = new Date(); var p3 = function (n) { return n < 10 ? "0" + n : "" + n; };
+      var item = { text: text, name: name, session: cur.title, time: p3(d2.getHours()) + ":" + p3(d2.getMinutes()) };
+      var list = (self.st().qaList || []).concat([item]);
+      saveQa(list);
+      self.setState({ qaList: list, qaText: "", qaName: name, qaJustSent: true });
+    };
+
+    // user
+    var local = (s.email.split("@")[0] || "guest").replace(/[0-9]/g, "");
+    var parts = local.split(/[._\-]+/).filter(Boolean);
+    if (!parts.length) parts = ["Guest"];
+    var userName = parts.map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
+    var initials = parts.slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join("");
+
+    // captions
+    var captionsOn = tk === "session" || s.preview;
+    var fs = FONT_SIZES[s.fontStep];
+    var src = CAPS[s.lang];
+    var idx = 2 + Math.floor((s.tick - s.liveStart) / 3);
+    var lines = [];
+    for (var k = Math.max(0, idx - 4); k < idx; k++) {
+      var text = src[k % src.length];
+      var segs = text.split(TERM_RE).filter(function (x) { return x !== ""; }).map(function (x) {
+        return { t: x, style: TERM_RE.test(x) ? "color: #8AB4FF; font-weight: 600" : "" };
+      });
+      var age = idx - 1 - k;
+      lines.push({
+        segs: segs, last: age === 0,
+        style: "margin: 0; font-size: " + fs + "px; line-height: 1.45; font-weight: 500; color: " + (age === 0 ? "#FFFFFF" : age === 1 ? "#C9CFD8" : "#8E97A4")
+      });
+    }
+    var langs = LANGS.map(function (g) {
+      var on = s.lang === g.id;
+      return { label: g.label, on: on, pick: function () { set({ lang: g.id }); }, style: "flex-shrink: 0; height: 40px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; " + (on ? "background: #F2F4F7; color: #0E1116; border: 1px solid #F2F4F7" : "background: transparent; color: #F2F4F7; border: 1px solid #2A303B") };
+    });
+
+    var d = new Date();
+    var p2 = function (n) { return n < 10 ? "0" + n : "" + n; };
+    var liveClock = p2(d.getHours()) + ":" + p2(d.getMinutes()) + ":" + p2(d.getSeconds());
+    var unlocked = "font-weight: 600; color: #3CCB8F", locked = "font-weight: 600; color: #8A93A0";
+
+    return {
+      T: T, cur: cur, curRange: fmt(cur.s) + "–" + fmt(cur.e),
+      isLogin: s.screen === "login", isHome: s.screen === "home", isNow: s.screen === "now", isAgenda: s.screen === "agenda",
+      isDemo: s.screen === "demo", isRally: s.screen === "rally", isPrize: s.screen === "prize",
+      isSurvey: s.screen === "survey", isLive: s.screen === "live", isQa: s.screen === "qa",
+      qa: qa, qaInput: qaInput, qaNameInput: qaNameInput, qaSend: qaSend,
+
+      email: s.email, emailError: s.emailError,
+      emailStyle: "height: 54px; padding: 0 16px; border-radius: 14px; background: #161A21; color: #F2F4F7; font-size: 16px; font-family: inherit; box-sizing: border-box; width: 100%; border: 1px solid " + (s.emailError ? "#FF9B8F" : "#3A424F"),
+      onEmail: function (e) { set({ email: e.target.value, emailError: false }); },
+      enter: function () { self.tryEnter(); },
+      onEmailKey: function (e) { if (e.key === "Enter") { e.preventDefault(); self.tryEnter(); } },
+
+      userName: "James", initials: "J", firstName: "James",
+      cycleTime: function () { set({ timeKey: ORDER[(ORDER.indexOf(tk) + 1) % 3], preview: false }); },
+
+      progressStyle: "height: 100%; width: " + pct + "%; background: #2563EB; border-radius: 3px",
+      nextLabel: nextLabel, leftLabel: left + " min left",
+      tile: tile, sug: sug, stampCount: stampCount,
+      surveyUrl: surveyUrl, hasSurveyUrl: hasSurveyUrl, noSurveyUrl: !hasSurveyUrl, markSurvey: markSurvey,
+      surveySub: s.surveyDone ? "Done · thank you" : "Get a guaranteed gift",
+      liveSub: tk === "session" ? "Live now · 5 languages" : "Live captions · 5 languages",
+
+      goHome: go("home"), goNow: go("now"), goAgenda: go("agenda"), goDemo: go("demo"), goRally: go("rally"),
+      goPrize: go("prize"), goSurvey: go("survey"), goLive: function () { self.openLink(CONFIG.aiTranslationUrl, "AI Translation"); },
+      goPoll: function () { self.openLink(CONFIG.livePollUrl, "Live Poll"); },
+      goQa: go("qa"),
+
+      todo: todo, nowCta: nowCta, later: later,
+      curSp: cur.sp.map(function (k) { return SPK[k]; }), curHasSp: cur.sp.length > 0,
+      speakers: speakers, tabAgenda: !tabSpk, tabSpeakers: tabSpk,
+      showAgenda: function () { set({ infoTab: "agenda" }); }, showSpeakers: function () { set({ infoTab: "speakers" }); },
+      tabAgendaStyle: tabSel + (tabSpk ? "background: transparent; color: #C3CAD4" : "background: #2563EB; color: #FFFFFF"),
+      tabSpeakersStyle: tabSel + (tabSpk ? "background: #2563EB; color: #FFFFFF" : "background: transparent; color: #C3CAD4"),
+      agenda: agenda, products: products,
+      expDone: s.expDone, expTodo: !s.expDone,
+      collectExp: function () { set({ expDone: true }); self.toast("Sticker collected · Experience Zone"); },
+
+      stamps: stamps, missions: missions,
+      canClaim: s.surveyDone || allDone,
+      claimLabel: allDone ? "Claim your gifts" : "Claim your guaranteed gift",
+      claimStyle: "height: 56px; border: 0; border-radius: 14px; background: #3CCB8F; color: #0E1116; font-size: 16px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px",
+      resetDemo: function () { set({ expDone: false, photoDone: false, surveyDone: false, redeemed: false, redeemedAt: "" }); },
+
+      prizeTitle: allDone ? "All missions complete" : "Survey complete",
+      giftA: s.surveyDone ? "Unlocked" : "Locked", giftAStyle: s.surveyDone ? unlocked : locked,
+      giftB: allDone ? "Unlocked" : ((3 - stampCount) + " sticker" + (3 - stampCount === 1 ? "" : "s") + " to go"), giftBStyle: allDone ? unlocked : locked,
+      liveClock: liveClock, redeemed: s.redeemed, notRedeemed: !s.redeemed, redeemedAt: s.redeemedAt,
+      redeem: function () { set({ redeemed: true, redeemedAt: T.clock }); },
+
+      surveyDone: s.surveyDone, surveyOpen: !s.surveyDone,
+
+      captionsOn: captionsOn, captionsOff: !captionsOn,
+      liveTag: tk === "session" ? "LIVE" : "PREVIEW",
+      liveSession: tk === "session" ? ("Panel Discussion · Auditorium · " + left + " min left") : "Preview · sample from the Panel Discussion",
+      standbyTitle: tk === "reception" ? "Captions start at 3:00 PM" : "Main sessions have ended",
+      startPreview: function () { set({ preview: true, liveStart: s.tick }); },
+      langs: langs, lines: lines,
+      fontDown: function () { set({ fontStep: Math.max(0, s.fontStep - 1) }); },
+      fontUp: function () { set({ fontStep: Math.min(2, s.fontStep + 1) }); },
+      keepOn: s.keepOn,
+      toggleKeep: function () { set({ keepOn: !s.keepOn }); },
+      keepStyle: "flex: 1; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 600; cursor: pointer; " + (s.keepOn ? "background: #133528; border: 1px solid #2E6B52; color: #3CCB8F" : "background: #161A21; border: 1px solid #2A303B; color: #C3CAD4"),
+      keepDot: "width: 8px; height: 8px; border-radius: 50%; background: " + (s.keepOn ? "#3CCB8F" : "#5B6472"),
+
+      noticeOpen: !!s.noticeOpen,
+      toggleNotice: function () { set({ noticeOpen: !s.noticeOpen }); },
+      noticeChev: "color: #A3ACB9; display: grid; transition: transform .2s; transform: rotate(" + (s.noticeOpen ? "180deg" : "0deg") + ")",
+      copyWifi: function () {
+        try { if (navigator.clipboard) navigator.clipboard.writeText("smbs2026!").catch(function () {}); } catch (e) {}
+        self.toast("Password copied");
+      },
+      hasToast: !!s.toast, toast: s.toast
+    };
+  }
+}
+
+
+/* ---------- 템플릿 렌더러 ---------- */
+var tplFrag = (function () {
+  var t = document.createElement("template");
+  t.innerHTML = document.getElementById("tpl").textContent;
+  return t.content;
+})();
+
+function bare(s) { return String(s).replace(/[{}\s]/g, ""); }
+function get(ctx, path) {
+  var parts = path.split("."), v = ctx;
+  for (var i = 0; i < parts.length; i++) {
+    if (v == null) return undefined;
+    v = v[parts[i]];
+  }
+  return v;
+}
+function sub(str, ctx) {
+  return str.replace(/\{\{\s*([\w.]+)\s*\}\}/g, function (_, p) {
+    var v = get(ctx, p);
+    return (v == null || v === false) ? "" : String(v);
+  });
+}
+var EVENTS = { onclick: "click", onchange: "change", onkeydown: "keydown", ontouchstart: "touchstart", ontouchend: "touchend", oninput: "input" };
+
+function kids(node, ctx, parent) {
+  for (var c = node.firstChild; c; c = c.nextSibling) build(c, ctx, parent);
+}
+function build(node, ctx, parent) {
+  if (node.nodeType === 3) {
+    var tx = node.nodeValue;
+    parent.appendChild(document.createTextNode(tx.indexOf("{{") >= 0 ? sub(tx, ctx) : tx));
+    return;
+  }
+  if (node.nodeType !== 1) return;
+  var tag = node.localName;
+  if (tag === "sc-if") {
+    if (get(ctx, bare(node.getAttribute("value")))) kids(node, ctx, parent);
+    return;
+  }
+  if (tag === "sc-for") {
+    var list = get(ctx, bare(node.getAttribute("list"))) || [];
+    var as = node.getAttribute("as");
+    list.forEach(function (item) {
+      var c = Object.create(ctx);
+      c[as] = item;
+      kids(node, c, parent);
+    });
+    return;
+  }
+  var el = document.createElementNS(node.namespaceURI, tag);
+  var valueAttr = null;
+  for (var i = 0; i < node.attributes.length; i++) {
+    var a = node.attributes[i], name = a.name, lname = name.toLowerCase();
+    if (lname.indexOf("hint-") === 0) continue;
+    if (EVENTS[lname]) {
+      var fn = get(ctx, bare(a.value));
+      if (typeof fn === "function") el.addEventListener(EVENTS[lname], fn);
+      continue;
+    }
+    var val = a.value.indexOf("{{") >= 0 ? sub(a.value, ctx) : a.value;
+    if (lname === "value" && (tag === "input" || tag === "textarea")) { valueAttr = val; continue; }
+    el.setAttribute(name, val);
+  }
+  kids(node, ctx, el);
+  if (valueAttr !== null) el.value = valueAttr;
+  parent.appendChild(el);
+}
+
+/* ---------- 실행 ---------- */
+var root = document.getElementById("app");
+var comp;
+var lastScreen = null, pending = false;
+
+function render() {
+  var vals = comp.renderVals();
+  var screen = comp.st().screen;
+  var saved = [];
+  root.querySelectorAll(".scroll").forEach(function (e, i) { saved[i] = e.scrollTop; });
+  var ae = document.activeElement, focusId = null, selStart = null, selEnd = null;
+  if (ae && ae.id && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA")) {
+    focusId = ae.id;
+    try { selStart = ae.selectionStart; selEnd = ae.selectionEnd; } catch (e) {}
+  }
+  var frag = document.createDocumentFragment();
+  for (var c = tplFrag.firstChild; c; c = c.nextSibling) build(c, vals, frag);
+  root.replaceChildren(frag);
+  if (screen === lastScreen) {
+    root.querySelectorAll(".scroll").forEach(function (e, i) { if (saved[i]) e.scrollTop = saved[i]; });
+  }
+  if (focusId) {
+    var f = document.getElementById(focusId);
+    if (f) { f.focus(); try { if (selStart != null) f.setSelectionRange(selStart, selEnd); } catch (e) {} }
+  }
+  lastScreen = screen;
+}
+requestRender = function () {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(function () { pending = false; render(); });
+};
+
+var q = new URLSearchParams(window.location.search);
+var tparam = q.get("time");
+var props = {
+  surveyUrl: CONFIG.surveyUrl,
+  demoTime: TIMES[tparam] ? tparam : CONFIG.demoTime,
+  startScreen: q.get("start") === "home" ? "home" : "login"
+};
+comp = new Component(props);
+comp.componentDidMount();
+render();
+window.__smbs = comp; // 점검용
+})();
+
+</script>
+</body>
+</html>
